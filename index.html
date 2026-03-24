@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortnite Tracker</title>
+    <style>
+        body {
+            background: #111827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            font-size: 40px;
+        }
+        input {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            width: 250px;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            background: #22c55e;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+        }
+        .card {
+            margin-top: 40px;
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            display: inline-block;
+            min-width: 300px;
+        }
+        .stat {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Fortnite Tracker</h1>
+
+<div>
+    <input id="name" placeholder="Epic Games Name" />
+    <button onclick="loadStats()">Search</button>
+</div>
+
+<div id="stats"></div>
+
+<script>
+    function loadStats() {
+        let player = document.getElementById("name").value;
+        let wins = Math.floor(Math.random() * 200);
+        let kills = Math.floor(Math.random() * 5000);
+        let kd = (Math.random() * 5).toFixed(2);
+
+        document.getElementById("stats").innerHTML = `
+            <div class="card">
+                <h2>${player}</h2>
+                <div class="stat">Wins: ${wins}</div>
+                <div class="stat">Kills: ${kills}</div>
+                <div class="stat">KD: ${kd}</div>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
